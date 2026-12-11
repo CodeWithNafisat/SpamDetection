@@ -1,86 +1,117 @@
-# SMS Spam Detection
+# SMS Spam Detection Using Machine Learning
 
-## About This Project
+## Project Overview
 
-This is a spam detection system that uses machine learning to identify whether SMS messages are spam or legitimate. It's built to help protect users from unwanted and potentially harmful messages by automatically filtering them out.
+This project develops a machine learning model to classify SMS messages as **Spam** or **Ham (Legitimate)** using Natural Language Processing (NLP) and a Decision Tree Classifier.
 
-The project demonstrates a complete machine learning workflow, from data preprocessing to model training and evaluation, all implemented in a single Jupyter notebook that's clear, educational, and practical.
+The objective is to identify patterns in text messages and build a classification model that can distinguish unwanted messages from legitimate communication.
 
-## What It Does
+The project implements an end-to-end machine learning workflow, covering data exploration, preprocessing, feature extraction, class balancing, hyperparameter tuning, and model evaluation using Python.
 
-* **Text Cleaning:** Automatically processes and prepares SMS messages for analysis by handling lowercase conversion, special character removal, and text normalization
-* **Feature Extraction:** Transforms raw text into numerical features using TF-IDF vectorization, capturing the most important words for classification
-* **Model Training:** Implements Logistic Regression to learn patterns from thousands of labeled messages
-* **Performance Evaluation:** Provides comprehensive metrics including accuracy, precision, recall, and F1-score to measure how well the model works
+## Problem Statement
 
-## The Problem I'm Solving
+Unsolicited SMS messages, including promotional spam and potentially fraudulent messages, remain a challenge for mobile users. Identifying these messages manually can be inefficient.
 
-### The Challenge
+This project explores how machine learning and text-based feature extraction can automate SMS spam classification and support more effective message filtering.
 
-Every day, people receive countless unwanted SMS messages ranging from annoying promotions to dangerous phishing attempts. Manual filtering is time-consuming and ineffective against evolving spam tactics. While automated spam detection exists, understanding and implementing these systems from scratch remains challenging for learners and developers.
+## Methodology
 
-### My Solution
+The project follows these key stages:
 
-I built this project to:
+1. **Data Exploration:** Examined the dataset structure, checked for missing values and identified duplicate records and class distribution.
+2. **Data Cleaning:** Removed 415 duplicate records and encoded message categories into numerical labels (Ham: 0, Spam: 1).
+3. **Data Splitting:** Divided the dataset into training and testing sets using an 80:20 stratified split.
+4. **Feature Extraction:** Applied TF-IDF (Term Frequency-Inverse Document Frequency) to convert SMS messages into numerical feature representations.
+5. **Class Balancing:** Applied SMOTE (Synthetic Minority Over-sampling Technique) to address class imbalance in the training data.
+6. **Model Development:** Implemented a Decision Tree Classifier for binary text classification.
+7. **Hyperparameter Tuning:** Used RandomizedSearchCV with 5-fold cross-validation to explore model configurations and optimise F1-score.
+8. **Model Evaluation:** Assessed performance using accuracy, precision, recall, F1-score, classification reports, and confusion matrix visualisations.
 
-* Provide a complete, working example of text classification using Logistic Regression
-* Demonstrate how natural language processing techniques can be applied to real-world problems
-* Create an educational resource that shows each step of the machine learning process clearly
-* Achieve high accuracy (96%) with a relatively simple model, proving that complex solutions aren't always necessary
+## Model Performance
 
-## How to Get Started
+The optimised Decision Tree Classifier achieved the following results on the held-out test dataset:
 
-1. **Get the Code**
+| Evaluation Metric | Score |
+|---|---:|
+| Accuracy | 96% |
+| Precision (Spam) | 87% |
+| Recall (Spam) | 75% |
+| F1-Score (Spam) | 81% |
 
-   ```bash
-   git clone https://github.com/CodeWithNafisat/SpamDetection.git
-   cd SpamDetection
-   ```
+**Key Observations:**
+- The model correctly classified 96% of messages in the test dataset.
+- Spam precision of 87% indicates that most messages predicted as spam were actually spam.
+- Spam recall of 75% indicates that the model identified three-quarters of the actual spam messages.
+- The F1-score of 81% reflects the balance between spam precision and recall.
 
-2. **Install Required Packages**
+## Technologies and Libraries
 
-   ```bash
-   pip install numpy pandas scikit-learn nltk matplotlib seaborn jupyter
-   ```
+- **Programming Language:** Python
+- **Data Manipulation:** Pandas, NumPy
+- **Data Visualisation:** Matplotlib, Seaborn
+- **Machine Learning:** Scikit-learn
+- **Natural Language Processing:** TF-IDF Vectorizer
+- **Class Imbalance Handling:** Imbalanced-learn (SMOTE)
+- **Model Optimisation:** RandomizedSearchCV, StratifiedKFold
+- **Development Environment:** Jupyter Notebook
 
+## Dataset
 
-3. **Run the Notebook**
-   Launch Jupyter Notebook and open `spam.ipynb` to explore the complete implementation.
+The project uses an SMS Spam Collection dataset obtained from Kaggle. The dataset contains labelled SMS messages categorised as spam or ham.
 
----
+- Original records: 5,572
+- Duplicate records removed: 415
+- Records retained: 5,157
+- Training records: 4,125
+- Testing records: 1,032
 
-## How to Use It
+The dataset was originally compiled from SMS spam reports collected through the Grumbletext website.
 
-* Open the `spam.ipynb` file in Jupyter Notebook
-* Run the cells sequentially from top to bottom
-* Follow along with the comments and explanations in each section
-* Modify parameters or try different approaches in the experimental sections
-* Use the trained model to make predictions on new SMS messages
+## Getting Started
 
-## Technical Stuff
+### 1. Clone the Repository
 
-**Tools & Technologies:**  
-- **Programming Language:** Python  
-- **Data Handling:** Pandas, NumPy  
-- **Feature Extraction:** TF-IDF Vectorizer
-- **Machine Learning Models:**  Decision Tree  
-- **Evaluation Metrics:** Accuracy, Precision, Recall, F1-Score  
-- **Visualization:** Matplotlib, Seaborn  
-
----
-
-## Project Layout
-
+```bash
+git clone https://github.com/CodeWithNafisat/SpamDetection.git
+cd SpamDetection
 ```
+
+### 2. Install Dependencies
+
+```bash
+pip install numpy pandas scikit-learn imbalanced-learn scipy matplotlib seaborn jupyter
+```
+
+### 3. Run the Notebook
+
+Launch Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+Open `spam.ipynb` and execute the cells sequentially.
+
+**Note:** Ensure the dataset is available and update the dataset file path in the notebook to match your local environment.
+
+## Project Structure
+
+```text
 SpamDetection/
 │
-├── spam.ipynb                 # Complete Jupyter notebook with all code
-├── README.md                  # This documentation file
-└── LICENSE                    # MIT License
+├── spam.ipynb    # Complete machine learning implementation
+├── LICENSE        # MIT License
+└── README.md       # Project documentation
 ```
 
----
+## Key Learning Outcomes
+
+- Applied NLP techniques to a real-world text classification problem.
+- Explored class imbalance and implemented SMOTE.
+- Developed and optimised a Decision Tree classification model.
+- Used cross-validation and hyperparameter tuning to improve model selection.
+- Evaluated classification performance using multiple metrics and visualisations.
 
 ## License
 
-This project uses the MIT License. Check the LICENSE file for details.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
